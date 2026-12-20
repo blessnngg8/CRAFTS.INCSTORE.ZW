@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CRAFTS.Inc — Wear Your Creativity</title>
+<style>
+:root{--black:#080808;--white:#f7f7f4;--muted:#a4a4a0;--line:#292929;--paper:#efefeb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:-1.5px;font-size:24px}.brand span{font-weight:400}.links{display:flex;gap:28px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.links a{color:#d1d1cd}.links a:hover,.links a.active{color:white}.cart-link{border:1px solid #555;padding:10px 13px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:22px}
+.page{display:none}.page.active{display:block}
+.hero{min-height:590px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:70px 0}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(48px,7vw,88px);line-height:.9;letter-spacing:-5px;margin:22px 0;font-weight:900;text-transform:uppercase}
+.hero p{max-width:390px;color:#bcbcb7;line-height:1.7;font-size:14px}
+.cta{display:inline-block;background:var(--white);color:var(--black);padding:16px 22px;margin-top:18px;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--white);cursor:pointer}
+.cta:hover{background:transparent;color:white}.hero-art{height:470px;background:#d7d7d7;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:2px}.hero-art img{width:100%;height:100%;object-fit:contain;background:#d7d7d7}
+
+.art-note{position:absolute;bottom:18px;left:18px;font-size:9px;letter-spacing:2px;color:#aaa;text-transform:uppercase;z-index:1}
+.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:16px;margin:40px 0 24px}
+h2{font-size:28px;letter-spacing:-1px;text-transform:uppercase;margin:0}.section-head small{color:var(--muted);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:#111;border:1px solid #242424;padding:12px}
+.product-art{height:300px;background:#d7d7d7;display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden}.product-art img{width:100%;height:100%;object-fit:contain;background:#d7d7d7;display:block}
+.product-art span{display:none}
+.product-info{display:flex;justify-content:space-between;gap:10px;padding:14px 2px 4px;font-size:12px}.product-info small{color:var(--muted)}
+.add{width:100%;margin-top:12px;background:transparent;color:white;border:1px solid #555;padding:12px;cursor:pointer;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.add:hover{background:white;color:black}.order-mode{display:flex;gap:8px;margin:12px 0}.mode-btn{flex:1;background:#111;color:#aaa;border:1px solid #444;padding:11px 8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.mode-btn.active{background:#f7f7f4;color:#080808;border-color:#f7f7f4}.size-qty{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.size-qty label{font-size:10px;color:#aaa;text-align:center}.size-qty input{display:block;width:100%;margin-top:6px;padding:9px 3px;background:#111;border:1px solid #555;color:white;text-align:center}.order-note{color:#aaa;font-size:10px;line-height:1.5;margin:8px 0}
+.content{padding:75px 0;min-height:65vh}.content h1{font-size:clamp(42px,6vw,70px);max-width:800px}.content p{max-width:680px;color:#bcbcb7;line-height:1.9;font-size:15px}
+.contact-form{max-width:560px;display:grid;gap:12px;margin-top:28px}.contact-form input,.contact-form textarea{background:#111;border:1px solid #444;color:white;padding:15px;font:inherit}.contact-form textarea{min-height:130px;resize:vertical}
+.cart-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:18px 0;gap:20px}.cart-row button{background:none;color:#aaa;border:0;text-decoration:underline;cursor:pointer}
+.cart-total{font-size:20px;text-align:right;margin-top:25px}
+.notice{color:#aaa;font-size:12px;line-height:1.6;margin-top:20px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0;color:#999;font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:700px){header{height:66px}.links{display:none;position:absolute;top:66px;left:0;right:0;background:#080808;padding:22px 4%;border-bottom:1px solid #333;flex-direction:column;gap:20px}.links.open{display:flex}.menu-btn{display:block}.hero{grid-template-columns:1fr;padding:52px 0;gap:28px}.hero-art{height:340px;grid-row:1}.hero h1{letter-spacing:-3px}.grid{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:210px}.product{padding:8px}.product-info{font-size:11px;flex-direction:column}.section-head{margin-top:30px}.content{padding:55px 0}footer{flex-direction:column}.cart-link{padding:9px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.product-art{height:280px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home" aria-label="CRAFTS Inc home">CRAFTS<span>.Inc</span></a>
+<nav class="links" id="navLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div style="display:flex;align-items:center;gap:12px"><a class="cart-link" href="#cart">Cart (<span id="cartCount">0</span>)</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+</div></header>
+<main class="wrap">
+<section class="page active" id="home">
+<div class="hero"><div><div class="eyebrow">Independent streetwear · Zimbabwe</div><h1>Wear your<br>creativity.</h1><p>Clothing for people who see the world differently. Clean forms, bold ideas and pieces made to express more.</p><a class="cta" href="#shop">Explore the collection</a></div><div class="hero-art"><img src="assets/lost-and-found-back.webp" alt="LOST & FOUND T-shirt back"><img src="assets/lost-and-found-front.webp" alt="LOST & FOUND T-shirt front"></div></div>
+<div class="section-head"><h2>Latest collection</h2><small>01 / THE FIRST DROP</small></div><div class="grid" id="featured"></div>
+</section>
+<section class="page" id="shop"><div class="content"><div class="eyebrow">The collection</div><h1>Made to stand apart.</h1><p>Introducing INNER WORLD — the first CRAFTS.Inc collection. LOST & FOUND is the opening piece: a white oversized tee with expressive artwork. Available in S, M, L and XL.</p><p><strong style="color:white">Retail: $23 each.</strong> Choose retail or wholesale when ordering. Wholesale is $15 per shirt on orders of 3 or more, with mixed sizes allowed.</p><div class="grid" id="products"></div></div></section>
+<section class="page" id="about"><div class="content"><div class="eyebrow">Our point of view</div><h1>Creativity is not something you follow. It's something you wear.</h1><p>CRAFTS.Inc is an independent clothing label built around creative expression and personal style. We believe what you wear can say something without saying a word.</p><p>Our direction is simple: thoughtful design, confident silhouettes and a minimalist visual language. This is the beginning.</p></div></section>
+<section class="page" id="contact"><div class="content"><div class="eyebrow">Get in touch</div><h1>Let's talk.</h1><p>Questions about a piece, an order or a collaboration? Send us a message. This demo form is not connected to an inbox yet.</p><form class="contact-form" id="contactForm"><input required placeholder="Your name"><input required type="email" placeholder="Email address"><textarea required placeholder="Your message"></textarea><button class="cta" type="submit">Send message</button></form><div id="contactFeedback" class="notice"></div></div></section>
+<section class="page" id="cart"><div class="content"><div class="eyebrow">Your selection</div><h1>Shopping bag.</h1><div id="cartItems"></div><div class="cart-total" id="cartTotal"></div><p class="notice">Retail is $23 per shirt. Wholesale is $15 per shirt for a minimum of 3 shirts; mixed sizes are allowed. Checkout, secure payments, delivery details and order confirmation still need to be connected before launch.</p></div></section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> CRAFTS.Inc</span><span>WEAR YOUR CREATIVITY.</span><span>INDEPENDENTLY EXPRESSED.</span></footer>
+<script>
+const inventory=[
+ {id:1,name:"LOST & FOUND",price:23,tag:"CRAFTS.Inc 001",sizes:["S","M","L","XL"]}
+];
+let cart=[];
+const money=n=>"$"+n.toFixed(2);
+function productCard(p){return `<article class="product"><div class="product-art"><img src="assets/lost-and-found-back.webp" alt="LOST & FOUND T-shirt back with C.R.A.F.T lettering and abstract face artwork"><img src="assets/lost-and-found-front.webp" alt="LOST & FOUND T-shirt front with palm tree and treasure chest illustration"></div><div class="product-info"><strong>${p.name}</strong><small>$23 retail · $15 wholesale (3+)</small></div><div class="order-mode"><button class="mode-btn active" id="retail-mode-${p.id}" onclick="setOrderMode(${p.id},'retail')">Retail</button><button class="mode-btn" id="wholesale-mode-${p.id}" onclick="setOrderMode(${p.id},'wholesale')">Wholesale</button></div><div id="retail-panel-${p.id}"><label style="display:block;color:#aaa;font-size:10px;letter-spacing:1px;margin:10px 2px 6px">SELECT SIZE</label><select id="size-${p.id}" style="width:100%;background:#111;color:white;border:1px solid #555;padding:11px"><option value="">Choose size</option>${p.sizes.map(s=>`<option>${s}</option>`).join("")}</select><button class="add" onclick="addRetail(${p.id})">Add to bag · $23</button></div><div id="wholesale-panel-${p.id}" style="display:none"><div class="order-note">Wholesale: $15 per shirt. Minimum 3 shirts. Mix sizes as you like.</div><div class="size-qty">${p.sizes.map(s=>`<label>${s}<input type="number" min="0" step="1" value="0" id="qty-${p.id}-${s}" inputmode="numeric"></label>`).join("")}</div><button class="add" onclick="addWholesale(${p.id})">Add wholesale order</button><div class="order-note" id="wholesale-total-${p.id}">Minimum order: 3 shirts · $45</div></div></article>`}
+document.getElementById("products").innerHTML=inventory.map(productCard).join("");
+document.getElementById("featured").innerHTML=inventory.slice(0,3).map(productCard).join("");
+function setOrderMode(id,mode){document.getElementById("retail-panel-"+id).style.display=mode==="retail"?"block":"none";document.getElementById("wholesale-panel-"+id).style.display=mode==="wholesale"?"block":"none";document.getElementById("retail-mode-"+id).classList.toggle("active",mode==="retail");document.getElementById("wholesale-mode-"+id).classList.toggle("active",mode==="wholesale")}
+function addRetail(id){const p=inventory.find(p=>p.id===id);const size=document.getElementById("size-"+id)?.value;if(!size){alert("Please choose a size first.");return}cart.push({...p,size,price:23,orderType:"Retail"});renderCart();document.getElementById("cartCount").textContent=cart.length}
+function addWholesale(id){const p=inventory.find(p=>p.id===id);let order=[];p.sizes.forEach(s=>{const q=Math.max(0,parseInt(document.getElementById("qty-"+id+"-"+s).value,10)||0);for(let i=0;i<q;i++)order.push({...p,size:s,price:15,orderType:"Wholesale"})});if(order.length<3){alert("Wholesale orders require at least 3 shirts. You can mix sizes.");return}cart.push(...order);renderCart();document.getElementById("cartCount").textContent=cart.length;p.sizes.forEach(s=>document.getElementById("qty-"+id+"-"+s).value=0);document.getElementById("wholesale-total-"+id).textContent="Added "+order.length+" shirts · "+money(order.length*15)}
+function removeFromCart(i){cart.splice(i,1);renderCart();document.getElementById("cartCount").textContent=cart.length}
+function renderCart(){const el=document.getElementById("cartItems");if(!cart.length){el.innerHTML='<p class="notice">Your bag is empty. Visit the shop to find your first piece.</p>';document.getElementById("cartTotal").textContent="";return}
+el.innerHTML=cart.map((p,i)=>`<div class="cart-row"><span>${p.name} · Size ${p.size} <small style="color:#999">(${p.orderType})</small></span><span>${money(p.price)}</span><button onclick="removeFromCart(${i})">Remove</button></div>`).join("");
+document.getElementById("cartTotal").textContent="Subtotal: "+money(cart.reduce((s,p)=>s+p.price,0))}
+function route(){const id=(location.hash||"#home").slice(1);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));if(id==="cart")renderCart();document.getElementById("navLinks").classList.remove("open");window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("contactFeedback").textContent="Thanks — this demo form is not connected yet. We'll connect it before launch.";e.target.reset()});
+document.getElementById("year").textContent=new Date().getFullYear();route();renderCart();
+</script>
+</body></html>
